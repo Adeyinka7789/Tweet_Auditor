@@ -1,0 +1,16 @@
+# Django
+*.pyc
+__pycache__/
+db.sqlite3
+*.log
+venv/
+.env
+
+# Archives & Uploads
+media/
+data/
+*.zip
+your_twitter_archive/
+
+# Config
+config.json

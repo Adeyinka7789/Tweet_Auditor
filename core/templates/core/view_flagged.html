@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Flagged Tweets for Session {{ session.id }}</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tweet Text</th>
+            <th>Reason</th>
+            <th>URL</th>
+            <th>Deleted</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tweet in flagged %}
+        <tr>
+            <td>{{ tweet.tweet_text }}</td>
+            <td>{{ tweet.reason }}</td>
+            <td><a href="{{ tweet.tweet_url }}" target="_blank">View</a></td>
+            <td>{% if tweet.deleted %}Yes{% else %}No{% endif %}</td>
+            <td>
+                {% if not tweet.deleted %}
+                <a href="{% url 'mark_deleted' tweet.id %}" class="btn btn-danger btn-sm">Mark Deleted</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'start_audit' %}" class="btn btn-secondary">New Audit</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+<td>
+    {% if not t.deleted %}
+    <a href="{% url 'mark_deleted' t.id %}" class="btn btn-sm btn-outline-secondary">Mark Done</a>
+    <a href="{% url 'delete_on_x' t.id %}" class="btn btn-sm btn-danger"
+       onclick="return confirm('Delete this tweet on X?')">Delete on X</a>
+    {% else %}
+    <span class="text-success">Deleted</span>
+    {% endif %}
+</td>
